@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Calculadora Pro | Design Premium</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', 'Poppins', 'Inter', system-ui, -apple-system, sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* FUNDO ANIMADO 3D */
+.animated-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -2;
+    overflow: hidden;
+}
+
+.gradient-sphere {
+    position: absolute;
+    width: 150%;
+    height: 150%;
+    background: radial-gradient(circle at 30% 40%, 
+        rgba(255, 107, 107, 0.4),
+        rgba(78, 84, 200, 0.4),
+        rgba(0, 200, 255, 0.3),
+        rgba(147, 51, 234, 0.4));
+    animation: rotateGradient 20s infinite alternate ease-in-out;
+}
+
+@keyframes rotateGradient {
+    0% {
+        transform: translate(-10%, -10%) rotate(0deg);
+        opacity: 0.8;
+    }
+    100% {
+        transform: translate(10%, 10%) rotate(10deg);
+        opacity: 1;
+    }
+}
+
+.particles {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.particle {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    animation: floatParticle linear infinite;
+    backdrop-filter: blur(2px);
+}
+
+@keyframes floatParticle {
+    0% {
+        transform: translateY(100vh) translateX(0) rotate(0deg);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(-100vh) translateX(100px) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Overlay de vidro fosco */
+.glass-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backdrop-filter: blur(8px);
+    background: rgba(0, 0, 0, 0.2);
+    z-index: -1;
+}
+
+/* CALCULADORA PREMIUM */
+.calculator {
+    background: rgba(25, 25, 35, 0.85);
+    backdrop-filter: blur(20px);
+    border-radius: 42px;
+    padding: 24px 20px;
+    width: 95%;
+    max-width: 400px;
+    box-shadow: 
+        0 25px 50px -12px rgba(0, 0, 0, 0.5),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.calculator:hover {
+    transform: translateY(-5px);
+}
+
+/* DISPLAY PREMIUM */
+.display-container {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 28px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+    border: 1px solid rgba(0, 255, 204, 0.3);
+    box-shadow: 
+        inset 0 2px 5px rgba(0, 0, 0, 0.3),
+        0 0 20px rgba(0, 255, 204, 0.1);
+    transition: all 0.3s ease;
+}
+
+.display-container:focus-within {
+    border-color: rgba(0, 255, 204, 0.6);
+    box-shadow: 0 0 25px rgba(0, 255, 204, 0.2);
+}
+
+.clock {
+    color: #00ffcc;
+    font-size: 0.75rem;
+    text-align: right;
+    letter-spacing: 1px;
+    font-weight: 300;
+    margin-bottom: 8px;
+    text-shadow: 0 0 8px rgba(0, 255, 204, 0.5);
+}
+
+.display {
+    color: #00ffcc;
+    font-size: 2.8rem;
+    text-align: right;
+    font-weight: 500;
+    font-family: 'Courier New', 'Segoe UI', monospace;
+    letter-spacing: 2px;
+    overflow-x: auto;
+    white-space: nowrap;
+    text-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+}
+
+.display::-webkit-scrollbar {
+    height: 4px;
+}
+
+.display::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+}
+
+.display::-webkit-scrollbar-thumb {
+    background: #00ffcc;
+    border-radius: 10px;
+}
+
+/* BOTÕES PREMIUM */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 18px 12px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 24px;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+button:active::before {
+    width: 200px;
+    height: 200px;
+}
+
+button:active {
+    transform: scale(0.94);
+}
+
+/* Números */
+.number {
+    background: rgba(55, 65, 81, 0.8);
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.number:hover {
+    background: rgba(75, 85, 99, 0.9);
+    border-color: rgba(0, 255, 204, 0.3);
+    transform: translateY(-2px);
+}
+
+/* Operadores */
+.operator {
+    background: linear-gradient(135deg, rgba(255, 126, 95, 0.9), rgba(254, 180, 123, 0.9));
+    color: white;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 126, 95, 0.3);
+}
+
+.operator:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 126, 95, 0.4);
+}
+
+/* Igual */
+.equal {
+    background: linear-gradient(135deg, rgba(0, 198, 255, 0.9), rgba(0, 114, 255, 0.9));
+    color: white;
+    grid-column: span 2;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(0, 198, 255, 0.3);
+}
+
+.equal:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 198, 255, 0.5);
+}
+
+/* Limpar */
+.clear {
+    background: linear-gradient(135deg, rgba(255, 65, 108, 0.9), rgba(255, 75, 43, 0.9));
+    color: white;
+    grid-column: span 2;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 4px 15px rgba(255, 65, 108, 0.3);
+}
+
+.clear:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 65, 108, 0.4);
+}
+
+/* Efeito de brilho nos botões */
+button::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+button:hover::after {
+    left: 100%;
+}
+
+/* RESPONSIVO */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 18px 15px;
+        border-radius: 32px;
+    }
+    
+    .display {
+        font-size: 2rem;
+    }
+    
+    button {
+        padding: 14px 10px;
+        font-size: 1rem;
+        border-radius: 18px;
+    }
+    
+    .buttons {
+        gap: 10px;
+    }
+}
+
+@media (max-width: 360px) {
+    button {
+        padding: 12px 8px;
+        font-size: 0.9rem;
+    }
+    
+    .display {
+        font-size: 1.6rem;
+    }
+}
+
+/* Animações de entrada */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.calculator {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Indicador de erro */
+.error-shake {
+    animation: shake 0.3s ease-in-out;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
+}
+</style>
+
+</head>
+<body>
+
+<div class="animated-bg">
+    <div class="gradient-sphere"></div>
+</div>
+<div class="glass-overlay"></div>
+
+<div class="calculator">
+    <div class="display-container">
+        <div id="clock" class="clock"></div>
+        <div id="display" class="display">0</div>
+    </div>
+
+    <div class="buttons">
+        <button class="clear" data-value="C">C</button>
+        <button class="operator" data-value="/">÷</button>
+        <button class="operator" data-value="*">×</button>
+
+        <button class="number" data-value="7">7</button>
+        <button class="number" data-value="8">8</button>
+        <button class="number" data-value="9">9</button>
+        <button class="operator" data-value="-">−</button>
+
+        <button class="number" data-value="4">4</button>
+        <button class="number" data-value="5">5</button>
+        <button class="number" data-value="6">6</button>
+        <button class="operator" data-value="+">+</button>
+
+        <button class="number" data-value="1">1</button>
+        <button class="number" data-value="2">2</button>
+        <button class="number" data-value="3">3</button>
+        <button class="equal" data-value="=">=</button>
+
+        <button class="number" data-value="0">0</button>
+        <button class="number" data-value=".">.</button>
+    </div>
+</div>
+
+<script>
+// Elementos DOM
+const displayElement = document.getElementById('display');
+const calculator = document.querySelector('.calculator');
+
+// Variáveis de estado
+let currentExpression = '0';
+let lastResult = null;
+let errorFlag = false;
+
+// Sistema de som com fallback
+let soundEnabled = true;
+let audioContext = null;
+let clickSoundBuffer = null;
+
+// Inicializar áudio (Web Audio API para melhor compatibilidade)
+async function initAudio() {
+    try {
+        audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        // Criar um som de clique sintético (beep curto)
+        const duration = 0.05;
+        const sampleRate = audioContext.sampleRate;
+        const samples = duration * sampleRate;
+        const buffer = audioContext.createBuffer(1, samples, sampleRate);
+        const data = buffer.getChannelData(0);
+        
+        for (let i = 0; i < samples; i++) {
+            // Onda senoidal suave para clique
+            data[i] = Math.sin(2 * Math.PI * 800 * i / sampleRate) * 0.3 * Math.exp(-i / (samples * 0.3));
+        }
+        clickSoundBuffer = buffer;
+    } catch(e) {
+        soundEnabled = false;
+        console.log('Áudio não suportado');
+    }
+}
+
+// Tocar som de clique
+function playClickSound() {
+    if (!soundEnabled || !audioContext || !clickSoundBuffer) return;
+    
+    try {
+        // Resume o AudioContext se estiver suspenso (necessário para navegadores modernos)
+        if (audioContext.state === 'suspended') {
+            audioContext.resume();
+        }
+        
+        const source = audioContext.createBufferSource();
+        source.buffer = clickSoundBuffer;
+        source.connect(audioContext.destination);
+        source.start();
+    } catch(e) {
+        // Silenciosamente falha
+    }
+}
+
+// Inicializar áudio na primeira interação do usuário
+function enableAudioOnFirstInteraction() {
+    if (audioContext && audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+    playClickSound();
+}
+
+// Atualizar display
+function updateDisplay() {
+    displayElement.innerText = currentExpression;
+    
+    // Auto-scroll para o final
+    displayElement.scrollLeft = displayElement.scrollWidth;
+}
+
+// Validar expressão
+function isValidExpression(expr) {
+    if (!expr || expr === 'Erro') return false;
+    // Evitar múltiplos operadores consecutivos
+    if (/[+\-*/]{2,}/.test(expr)) return false;
+    // Evitar divisão por zero (será tratado no eval)
+    return true;
+}
+
+// Função principal de processamento
+function press(value) {
+    // Tocar som e ativar áudio
+    enableAudioOnFirstInteraction();
+    
+    // Se houve erro, limpar ao próximo input
+    if (errorFlag && value !== 'C') {
+        currentExpression = '0';
+        errorFlag = false;
+    }
+    
+    // Limpar tudo
+    if (value === 'C') {
+        currentExpression = '0';
+        lastResult = null;
+        errorFlag = false;
+        updateDisplay();
+        return;
+    }
+    
+    // Calcular resultado
+    if (value === '=') {
+        try {
+            // Preparar expressão para eval (substituir operadores visuais)
+            let expression = currentExpression.replace(/×/g, '*').replace(/÷/g, '/').replace(/−/g, '-');
+            
+            // Verificar se é uma expressão válida
+            if (!expression || expression === '0' || /[+\-*/]$/.test(expression)) {
+                throw new Error('Expressão inválida');
+            }
+            
+            // Calcular com eval (seguro pois controlamos a entrada)
+            let result = eval(expression);
+            
+            // Tratar resultados
+            if (!isFinite(result)) {
+                throw new Error('Operação inválida');
+            }
+            
+            // Arredondar para evitar decimais excessivos
+            result = parseFloat(result.toFixed(10));
+            
+            // Converter para string sem notação científica excessiva
+            if (Math.abs(result) > 1e12 || (Math.abs(result) < 1e-8 && result !== 0)) {
+                currentExpression = result.toExponential(8);
+            } else {
+                // Remover decimais desnecessários
+                currentExpression = result.toString().replace(/\.0+$/, '');
+            }
+            
+            lastResult = result;
+            errorFlag = false;
+        } catch (error) {
+            currentExpression = 'Erro';
+            errorFlag = true;
+            // Adicionar animação de erro
+            displayElement.classList.add('error-shake');
+            setTimeout(() => displayElement.classList.remove('error-shake'), 300);
+        }
+        updateDisplay();
+        return;
+    }
+    
+    // Adicionar valor (número ou operador)
+    // Tratar operadores visuais
+    let displayValue = value;
+    if (value === '*') displayValue = '×';
+    if (value === '/') displayValue = '÷';
+    if (value === '-') displayValue = '−';
+    
+    // Lógica de substituição do zero inicial
+    if (currentExpression === '0' && !isNaN(parseFloat(value)) && value !== '.') {
+        currentExpression = displayValue;
+    } 
+    // Evitar operadores consecutivos
+    else if (/[+\-×÷]$/.test(currentExpression) && /[+\-*/]/.test(value)) {
+        // Substituir o último operador
+        currentExpression = currentExpression.slice(0, -1) + displayValue;
+    }
+    // Evitar múltiplos pontos decimais no mesmo número
+    else if (value === '.') {
+        const parts = currentExpression.split(/[+\-×÷]/);
+        const lastPart = parts[parts.length - 1];
+        if (lastPart.includes('.')) {
+            return; // Já tem ponto decimal
+        }
+        currentExpression += displayValue;
+    }
+    else {
+        currentExpression += displayValue;
+    }
+    
+    // Limitar tamanho máximo da expressão
+    if (currentExpression.length > 30) {
+        currentExpression = currentExpression.slice(0, 30);
+    }
+    
+    errorFlag = false;
+    updateDisplay();
+}
+
+// Relógio digital com animação
+function updateClock() {
+    const now = new Date();
+    const options = { 
+        hour: '2-digit', 
+        minute: '2-digit', 
+        second: '2-digit',
+        hour12: false 
+    };
+    const timeString = now.toLocaleTimeString('pt-BR', options);
+    document.getElementById("clock").innerText = timeString;
+}
+
+// Criar partículas flutuantes no fundo
+function createParticles() {
+    const particlesContainer = document.querySelector('.animated-bg');
+    if (!particlesContainer) return;
+    
+    for (let i = 0; i < 35; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        const size = Math.random() * 6 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+        particle.style.left = `${Math.random() * 100}%`;
+        particle.style.animationDuration = `${Math.random() * 8 + 5}s`;
+        particle.style.animationDelay = `${Math.random() * 5}s`;
+        particle.style.background = `rgba(${100 + Math.random() * 155}, ${150 + Math.random() * 105}, 255, ${Math.random() * 0.4 + 0.1})`;
+        particlesContainer.appendChild(particle);
+    }
+}
+
+// Suporte a teclado
+function handleKeyboard(e) {
+    const key = e.key;
+    
+    // Números
+    if (/[0-9]/.test(key)) {
+        e.preventDefault();
+        press(key);
+    }
+    // Operadores
+    else if (key === '+') {
+        e.preventDefault();
+        press('+');
+    }
+    else if (key === '-') {
+        e.preventDefault();
+        press('-');
+    }
+    else if (key === '*') {
+        e.preventDefault();
+        press('*');
+    }
+    else if (key === '/') {
+        e.preventDefault();
+        press('/');
+    }
+    // Enter ou = para calcular
+    else if (key === 'Enter' || key === '=') {
+        e.preventDefault();
+        press('=');
+    }
+    // Escape ou Delete para limpar
+    else if (key === 'Escape' || key === 'Delete' || key === 'c' || key === 'C') {
+        e.preventDefault();
+        press('C');
+    }
+    // Backspace para apagar último caractere
+    else if (key === 'Backspace') {
+        e.preventDefault();
+        if (currentExpression.length > 1 && currentExpression !== 'Erro') {
+            currentExpression = currentExpression.slice(0, -1);
+            if (currentExpression === '') currentExpression = '0';
+            updateDisplay();
+        } else if (currentExpression !== 'Erro') {
+            currentExpression = '0';
+            updateDisplay();
+        }
+    }
+    // Ponto decimal
+    else if (key === '.') {
+        e.preventDefault();
+        press('.');
+    }
+}
+
+// Inicializar tudo
+async function init() {
+    // Iniciar áudio
+    await initAudio();
+    
+    // Criar partículas
+    createParticles();
+    
+    // Iniciar relógio
+    updateClock();
+    setInterval(updateClock, 1000);
+    
+    // Adicionar eventos aos botões
+    const buttons = document.querySelectorAll('button');
+    buttons.forEach(button => {
+        const value = button.getAttribute('data-value');
+        if (value) {
+            button.removeAttribute('onclick'); // Remover onclick inline
+            button.addEventListener('click', () => press(value));
+        }
+    });
+    
+    // Adicionar suporte a teclado
+    document.addEventListener('keydown', handleKeyboard);
+    
+    // Pré-carregar animações
+    console.log('Calculadora Pro inicializada');
+}
+
+// Iniciar quando a página carregar
+window.addEventListener('load', init);
+
+// Garantir que o áudio seja ativado no primeiro clique em qualquer lugar
+document.body.addEventListener('click', () => {
+    if (audioContext && audioContext.state === 'suspended') {
+        audioContext.resume();
+    }
+}, { once: true });
+</script>
+
+</body>
+</html>
